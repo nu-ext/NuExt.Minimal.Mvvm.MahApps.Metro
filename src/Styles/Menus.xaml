@@ -23,10 +23,19 @@
         <Setter Property="CommandParameter" Value="{Binding CommandParameter}" />
         <Setter Property="Command" Value="{Binding Command}" />
         <Setter Property="Header" Value="{Binding Header}" />
+        <Setter Property="Icon" Value="{Binding Icon}" />
+        <Setter Property="InputGestureText" Value="{Binding InputGestureText}" />
+        <Setter Property="IsCheckable" Value="{Binding IsCheckable}" />
+        <Setter Property="IsChecked" Value="{Binding IsChecked, Mode=TwoWay}" />
+        <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
+        <Setter Property="StaysOpenOnClick" Value="{Binding StaysOpenOnClick}" />
+        <Setter Property="IsSubmenuOpen" Value="{Binding IsSubmenuOpen, Mode=TwoWay}" />
         <Setter Property="ItemsSource" Value="{Binding SubMenuItems}" />
         <Style.Triggers>
             <DataTrigger Binding="{Binding}" Value="{x:Null}">
                 <Setter Property="Template" Value="{StaticResource MahApps.Templates.Separator}" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="IsHitTestVisible" Value="False" />
             </DataTrigger>
         </Style.Triggers>
     </Style>

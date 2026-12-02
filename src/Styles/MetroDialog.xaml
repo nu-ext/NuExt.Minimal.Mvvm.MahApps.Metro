@@ -8,21 +8,25 @@
 
     <DataTemplate x:Key="MetroDialogAccentButtonTemplate" d:DataType="{x:Type nx:UICommand}">
         <Button Margin="5, 5"
+                CommandParameter="{Binding CommandParameter}"
                 Command="{Binding Command}"
                 Content="{Binding Content}"
                 FontSize="{Binding DialogButtonFontSize, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:BaseMetroDialog}}}"
                 IsCancel="{Binding IsCancel}"
                 IsDefault="{Binding IsDefault}"
+                IsEnabled="{Binding IsEnabled}"
                 Style="{DynamicResource MahApps.Styles.Button.Dialogs.Accent}" />
     </DataTemplate>
 
     <DataTemplate x:Key="MetroDialogButtonTemplate" d:DataType="{x:Type nx:UICommand}">
         <Button Margin="5, 5"
+                CommandParameter="{Binding CommandParameter}"
                 Command="{Binding Command}"
                 Content="{Binding Content}"
                 FontSize="{Binding DialogButtonFontSize, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:BaseMetroDialog}}}"
                 IsCancel="{Binding IsCancel}"
                 IsDefault="{Binding IsDefault}"
+                IsEnabled="{Binding IsEnabled}"
                 Style="{DynamicResource MahApps.Styles.Button.Dialogs}" />
     </DataTemplate>
 
