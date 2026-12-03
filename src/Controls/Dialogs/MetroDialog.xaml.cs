@@ -100,7 +100,9 @@ public partial class MetroDialog
 
     private void OnButtonClick(object sender, RoutedEventArgs e)
     {
-        if (e.OriginalSource is Button { DataContext: UICommand command })
+        // The pattern requires an enabled command: a disabled button does not click, and a manually
+        // raised Click would otherwise resolve a command the user cannot press.
+        if (e.OriginalSource is Button { DataContext: UICommand { IsEnabled: true } command })
         {
             if (command != DefaultCommand || !HasValidationErrors())
             {
@@ -114,6 +116,14 @@ public partial class MetroDialog
     {
         if (e.Key == Key.Escape || e is { Key: Key.System, SystemKey: Key.F4 })
         {
+            // The cancel button follows the same rule as the default one: a disabled button does not
+            // click, so the command is not resolved and the key stays unhandled. Alt+F4 still closes the
+            // window, because the system close is not a click.
+            if (CancelCommand is { IsEnabled: false })
+            {
+                return;
+            }
+
             _tcs.TrySetResult(CancelCommand);
 
             e.Handled = true;
@@ -126,8 +136,9 @@ public partial class MetroDialog
                 result = command;
             }
 
-            // Nothing to resolve when there is no default command: the dialog must stay open.
-            if (result != null && (result != DefaultCommand || !HasValidationErrors()))
+            // Nothing to resolve when there is no default command or it is disabled: a disabled button
+            // does not click, so Enter must not accept it either.
+            if (result is { IsEnabled: true } && (result != DefaultCommand || !HasValidationErrors()))
             {
                 _tcs.TrySetResult(result);
             }
